@@ -1,0 +1,37 @@
+<svg width="500" height="150" viewBox="0 0 500 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iconGrad" x1="20" y1="20" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    
+    <filter id="shadow" x="0" y="0" width="160" height="160" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1E40AF" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <rect x="25" y="25" width="100" height="100" rx="28" fill="url(#iconGrad)"/>
+    
+    <path d="M50 85V70L65 60L80 70V85M50 85H80M80 85V75" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="58" y="75" width="14" height="10" rx="1" fill="white"/>
+    
+    <rect x="90" y="80" width="20" height="14" rx="1" stroke="white" stroke-width="4"/>
+    <path d="M100 94V102M90 102H110" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    
+    <path d="M70 85C70 93.2843 76.7157 100 85 100H90" stroke="white" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(150, 0)">
+    <text x="0" y="95" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="82" font-weight="900" letter-spacing="-3">
+      <tspan fill="#e1e4ea">Sm</tspan><tspan fill="#3B82F6">m</tspan><tspan fill="#e1e4ea">S</tspan>
+    </text>
+    
+    <text x="4" y="125" fill="#64748B" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="2.1">
+      SMART MAINTENANCE MONITORING SYSTEM
+    </text>
+
+    <rect x="4" y="138" width="380" height="2" rx="1" fill="#E2E8F0"/>
+    <rect x="4" y="138" width="120" height="2" rx="1" fill="#3B82F6"/>
+  </g>
+</svg>

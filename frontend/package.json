@@ -1,0 +1,12 @@
+{
+  "name": "smms-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "scripts": {
+    "start": "http-server . -p 5500 -c-1 --cors",
+    "start:local": "http-server . -p 5500 -c-1"
+  }
+}

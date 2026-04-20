@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Monitoring Maintenance System - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #3b82f6;
+            --primary-glow: rgba(59, 130, 246, 0.3);
+            --danger: #ef4444;
+            --danger-glow: rgba(239, 68, 68, 0.3);
+            --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.3);
+            --warning: #f59e0b;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border-radius: 16px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 12px 48px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body.light-mode {
+            --bg-primary: #eef4ff;
+            --bg-secondary: #f7f9ff;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --card-border: rgba(15, 23, 42, 0.14);
+            --primary-glow: rgba(59, 130, 246, 0.18);
+            --danger-glow: rgba(239, 68, 68, 0.18);
+            --success-glow: rgba(16, 185, 129, 0.18);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --shadow: 0 8px 32px rgba(15, 23, 42, 0.12);
+            --shadow-hover: 0 12px 48px rgba(15, 23, 42, 0.18);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            animation: ambientPulse 14s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 56px 56px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .scene {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(8px);
+            opacity: 0.45;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        .orb-1 {
+            width: 280px;
+            height: 280px;
+            top: -70px;
+            left: -50px;
+            background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.4), rgba(59, 130, 246, 0));
+            animation-name: driftA;
+            animation-duration: 18s;
+        }
+
+        .orb-2 {
+            width: 340px;
+            height: 340px;
+            right: -120px;
+            top: 22%;
+            background: radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.35), rgba(16, 185, 129, 0));
+            animation-name: driftB;
+            animation-duration: 22s;
+        }
+
+        .orb-3 {
+            width: 260px;
+            height: 260px;
+            bottom: -90px;
+            left: 35%;
+            background: radial-gradient(circle at 45% 45%, rgba(245, 158, 11, 0.3), rgba(245, 158, 11, 0));
+            animation-name: driftC;
+            animation-duration: 20s;
+        }
+
+        .particle-layer {
+            position: absolute;
+            inset: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.38);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-duration: 11s; animation-delay: -2s; }
+        .particle:nth-child(2) { left: 18%; animation-duration: 15s; animation-delay: -8s; }
+        .particle:nth-child(3) { left: 27%; animation-duration: 12s; animation-delay: -4s; }
+        .particle:nth-child(4) { left: 35%; animation-duration: 14s; animation-delay: -10s; }
+        .particle:nth-child(5) { left: 42%; animation-duration: 10s; animation-delay: -1s; }
+        .particle:nth-child(6) { left: 50%; animation-duration: 13s; animation-delay: -7s; }
+        .particle:nth-child(7) { left: 58%; animation-duration: 16s; animation-delay: -5s; }
+        .particle:nth-child(8) { left: 66%; animation-duration: 12s; animation-delay: -3s; }
+        .particle:nth-child(9) { left: 74%; animation-duration: 14s; animation-delay: -9s; }
+        .particle:nth-child(10) { left: 82%; animation-duration: 11s; animation-delay: -6s; }
+        .particle:nth-child(11) { left: 89%; animation-duration: 13s; animation-delay: -11s; }
+        .particle:nth-child(12) { left: 95%; animation-duration: 15s; animation-delay: -12s; }
+
+        .login-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--card-border);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 64px;
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            text-align: center;
+            animation: cardReveal 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 2;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.6;
+        }
+
+        .logo-section {
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .logo-mark {
+            width: 220px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            display: inline-block;
+            padding-right: 0.2em;
+        }
+
+        .subtitle::after {
+            content: '';
+            position: absolute;
+            right: -0.2em;
+            top: 8%;
+            width: 2px;
+            height: 84%;
+            background: var(--text-muted);
+            animation: caretBlink 1.2s steps(1, end) infinite;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            text-align: left;
+            animation: fieldLift 500ms ease both;
+        }
+
+        .form-group:nth-of-type(1) { animation-delay: 120ms; }
+        .form-group:nth-of-type(2) { animation-delay: 180ms; }
+
+        .form-label {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        input {
+            width: 100%;
+            padding: 20px 24px;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--card-border);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-sizing: border-box;
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+            background: rgba(59, 130, 246, 0.02);
+        }
+
+        input:hover:not(:focus) {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: none;
+            background: linear-gradient(135deg, var(--primary), rgba(59, 130, 246, 0.9));
+            color: white;
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 8px 24px var(--primary-glow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            margin-top: 8px;
+            animation: fieldLift 500ms ease both;
+            animation-delay: 240ms;
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px var(--primary-glow);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error {
+            color: var(--danger);
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .micro-metrics {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .metric-pill {
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.03);
+            animation: fieldLift 500ms ease both;
+        }
+
+        .metric-pill:nth-child(1) { animation-delay: 290ms; }
+        .metric-pill:nth-child(2) { animation-delay: 330ms; }
+        .metric-pill:nth-child(3) { animation-delay: 370ms; }
+
+        .loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fieldLift {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes ambientPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.75; }
+        }
+
+        @keyframes driftA {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(40px, 28px); }
+        }
+
+        @keyframes driftB {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-42px, -20px); }
+        }
+
+        @keyframes driftC {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(26px, -34px); }
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(106vh) scale(0.7);
+            }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% {
+                opacity: 0;
+                transform: translateY(-10vh) scale(1.05);
+            }
+        }
+
+        @keyframes caretBlink {
+            0%, 40% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .login-container,
+            .form-group,
+            .login-btn,
+            .metric-pill,
+            .orb,
+            .particle,
+            body::before,
+            .subtitle::after {
+                animation: none !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .login-container {
+                padding: 48px 32px;
+                max-width: 100%;
+                margin: 20px;
+            }
+
+            .logo-mark {
+                width: 180px;
+            }
+        }
+    </style>
+    <script src="assets/app-config.js"></script>
+</head>
+<body>
+    <div class="scene" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="particle-layer">
+            <span class="particle"></span>
+            <span class="particle"></span>
+            <span class="particle"></span>
+            <span class="particle"></span>
+            <span class="particle"></span>
+            <span class="particle"></span>
+            <span class="particle"></span>
+            <span class="particle"></span>
+            <span class="particle"></span>
+            <span class="particle"></span>
+            <span class="particle"></span>
+            <span class="particle"></span>
+        </div>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+    <div class="login-container">
+        <div class="logo-section">
+            <img class="logo-mark" src="assets/smms-logo.svg" alt="SmmS logo">
+            <div class="subtitle">Smart Monitoring System</div>
+        </div>
+
+        <form onsubmit="login(event)">
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                <span id="btnText">Sign In</span>
+            </button>
+        </form>
+
+        <div class="micro-metrics" aria-hidden="true">
+            <span class="metric-pill">Live Factory</span>
+            <span class="metric-pill">Secure Access</span>
+            <span class="metric-pill">Real-Time Control</span>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+    </div>
+
+    <script>
+        const THEME_KEY = 'smms_theme';
+        initTheme();
+
+        function applyTheme(theme) {
+            const isLight = theme === 'light';
+            document.body.classList.toggle('light-mode', isLight);
+            const btn = document.getElementById('theme-toggle');
+            if (btn) {
+                btn.innerText = isLight ? '☀' : '🌙';
+            }
+        }
+
+        function toggleTheme() {
+            const nextTheme = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+            localStorage.setItem(THEME_KEY, nextTheme);
+            applyTheme(nextTheme);
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+            applyTheme(savedTheme);
+        }
+
+        async function login(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('error');
+            const loginBtn = document.getElementById('loginBtn');
+            const btnText = document.getElementById('btnText');
+
+            // Show loading state
+            loginBtn.disabled = true;
+            btnText.innerHTML = '<div class="loading"><div class="spinner"></div>Authenticating...</div>';
+            errorDiv.style.display = 'none';
+
+            try {
+                const response = await fetch(smmsApiUrl('/api/login'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const res = await response.json();
+
+                if (res.success) {
+                    const user = res.user;
+                    localStorage.setItem('factory_session', JSON.stringify(user));
+
+                    // Show success state briefly
+                    btnText.innerHTML = '<div class="loading">✓ Success</div>';
+
+                    // Redirect based on role after a short delay
+                    setTimeout(() => {
+                        if (user.role === 'manager') {
+                            window.location.href = 'manager.html';
+                        } else if (user.role === 'maintenance') {
+                            window.location.href = 'dashboard.html';
+                        } else if (user.role === 'operator') {
+                            // Redirect to machine-specific page
+                            const machine = user.assigned_machine;
+                            if (machine) {
+                                window.location.href = `${machine}.html`;
+                            } else {
+                                showError('No assigned machine found.');
+                            }
+                        } else {
+                            showError('Unknown role.');
+                        }
+                    }, 800);
+
+                } else {
+                    showError('Invalid credentials.');
+                }
+            } catch (e) {
+                console.error(e);
+                showError('Login failed. Please try again.');
+            }
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            const loginBtn = document.getElementById('loginBtn');
+            const btnText = document.getElementById('btnText');
+
+            errorDiv.innerText = message;
+            errorDiv.style.display = 'block';
+
+            // Reset button state
+            loginBtn.disabled = false;
+            btnText.innerText = 'Sign In';
+        }
+    </script>
+</body>
+</html>
